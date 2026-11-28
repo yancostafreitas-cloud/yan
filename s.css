@@ -1,0 +1,468 @@
+body {
+    font-family: 'Georgia', serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    color: #ffffff;
+
+    background-image: url('fundo-gta.jpg');
+    background-color: #100b25;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+    position: relative;
+
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+/* MODO NOTURNO */
+
+body.modo-escuro {
+    background-image: none !important;
+    background-color: #050510 !important;
+    color: #ffffff;
+}
+
+body.modo-escuro .post-blog,
+body.modo-escuro .widget-blog {
+    background-color: #101020;
+    border-color: #ff3cac;
+    box-shadow: 0 0 15px rgba(255, 60, 172, 0.2);
+}
+
+
+/* ELEMENTOS DECORATIVOS */
+
+.teia-topo-esquerda {
+    position: fixed;
+    top: 50px;
+    left: 0;
+
+    width: 100px;
+    height: 100px;
+
+    border-right: 1px dashed rgba(255, 60, 172, 0.3);
+    border-bottom: 1px dashed rgba(255, 60, 172, 0.3);
+
+    pointer-events: none;
+    z-index: 999;
+}
+
+.aranha-balancando {
+    position: fixed;
+    top: 50px;
+    left: 45px;
+
+    font-size: 25px;
+
+    z-index: 999;
+
+    animation: balancoAranha 4s ease-in-out infinite alternate;
+
+    transform-origin: top center;
+}
+
+@keyframes balancoAranha {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(30px);
+    }
+
+}
+
+
+/* BARRA DE ACESSIBILIDADE */
+
+.menu-acessibilidade {
+    background-color: #160d35;
+
+    padding: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+    flex-wrap: wrap;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+
+    border-bottom: 2px solid #ff3cac;
+}
+
+.gif-acessibilidade {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.menu-acessibilidade button {
+    padding: 8px 14px;
+
+    cursor: pointer;
+
+    border: 1px solid #ff3cac;
+    border-radius: 4px;
+
+    background-color: #25134b;
+    color: #ffffff;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.menu-acessibilidade button:hover {
+    background-color: #ff3cac;
+    box-shadow: 0 0 10px #ff3cac;
+}
+
+
+/* ESTRUTURA DO BLOG */
+
+.container-principal {
+    max-width: 1100px;
+    width: 90%;
+
+    margin: 30px auto;
+}
+
+
+/* CABEÇALHO */
+
+.cabecalho-blog {
+    background-color: rgba(16, 11, 37, 0.88);
+
+    padding: 30px;
+
+    border-radius: 8px;
+    border: 1px solid #ff3cac;
+
+    margin-bottom: 30px;
+
+    backdrop-filter: blur(5px);
+}
+
+.topo-layout {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #ff3cac;
+
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.espaco-logo .logo-blog {
+    max-height: 60px;
+    width: auto;
+}
+
+.meta-blog {
+    font-size: 0.85rem;
+
+    color: #00d9ff;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.titulo-blog {
+    text-align: center;
+
+    font-size: 2.5rem;
+
+    color: #fff;
+
+    text-shadow: 0 0 10px #ff3cac;
+
+    margin: 10px 0;
+}
+
+.titulo-blog span {
+    display: block;
+}
+
+.titulo-blog .parte-dois {
+    font-size: 1.5rem;
+    color: #00d9ff;
+}
+
+.subtitulo {
+    text-align: center;
+
+    font-style: italic;
+
+    color: #ddd;
+
+    margin-top: 15px;
+}
+
+
+/* GRID DO BLOG */
+
+.layout-blog {
+    display: grid;
+
+    grid-template-columns: 3fr 1fr;
+
+    gap: 25px;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+
+    .layout-blog {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* POSTS E WIDGETS */
+
+.post-blog {
+    background-color: rgba(15, 15, 35, 0.94);
+
+    padding: 35px;
+
+    border-radius: 8px;
+    border: 1px solid #ff3cac;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.header-post h2 {
+    color: #ff3cac;
+
+    font-size: 2rem;
+
+    margin-top: 0;
+}
+
+.autor {
+    color: #00d9ff;
+
+    font-size: 0.9rem;
+
+    margin-bottom: 20px;
+}
+
+
+/* IMAGENS */
+
+.container-imagem-post {
+    background-color: #101020;
+
+    border: 1px solid #ff3cac;
+
+    padding: 10px;
+    margin-bottom: 20px;
+
+    text-align: center;
+}
+
+.imagem-post {
+    max-width: 100%;
+    height: auto;
+
+    display: block;
+
+    margin: 0 auto;
+}
+
+.imagem-lateral {
+    float: right;
+
+    width: 40%;
+
+    margin-left: 20px;
+}
+
+
+/* IMAGENS EM CELULAR */
+
+@media (max-width: 600px) {
+
+    .imagem-lateral {
+        float: none;
+
+        width: 100%;
+
+        margin-left: 0;
+    }
+
+}
+
+.legenda-imagem {
+    display: block;
+
+    font-size: 0.8rem;
+
+    color: #00d9ff;
+
+    margin-top: 5px;
+
+    font-style: italic;
+}
+
+
+/* GALERIA */
+
+.galeria-post {
+    margin-top: 40px;
+
+    border-top: 1px solid #ff3cac;
+
+    padding-top: 20px;
+
+    clear: both;
+}
+
+.grid-galeria {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 15px;
+
+    margin-top: 15px;
+}
+
+.item-galeria {
+    background-color: #101020;
+
+    border: 1px solid #ff3cac;
+
+    padding: 8px;
+
+    text-align: center;
+}
+
+.imagem-galeria {
+    width: 100%;
+    height: 120px;
+
+    object-fit: cover;
+}
+
+
+/* BARRA LATERAL */
+
+.widget-blog {
+    background-color: rgba(20, 12, 45, 0.90);
+
+    padding: 20px;
+
+    border-radius: 8px;
+    border: 1px solid #ff3cac;
+
+    margin-bottom: 20px;
+}
+
+.widget-blog h3 {
+    color: #00d9ff;
+
+    font-size: 1.2rem;
+
+    margin-top: 0;
+
+    border-bottom: 1px solid #ff3cac;
+
+    padding-bottom: 5px;
+}
+
+.widget-blog ul {
+    padding-left: 20px;
+}
+
+.widget-blog a {
+    color: #ff69b4;
+    text-decoration: none;
+}
+
+.widget-blog a:hover {
+    text-decoration: underline;
+}
+
+
+/* TRANSIÇÕES DE FONTE */
+
+#textoConteudo,
+#textoConteudo p,
+#textoConteudo h2 {
+    transition: font-size 0.2s ease-in-out;
+}
+
+
+/* RODAPÉ */
+
+.rodape {
+    text-align: center;
+
+    padding: 30px;
+
+    color: #00d9ff;
+
+    margin-top: 30px;
+
+    border-top: 1px solid #ff3cac;
+}
+
+
+/* AJUSTES PARA TELAS PEQUENAS */
+
+@media (max-width: 600px) {
+
+    .container-principal {
+        width: 94%;
+        margin: 15px auto;
+    }
+
+    .cabecalho-blog {
+        padding: 18px;
+    }
+
+    .titulo-blog {
+        font-size: 1.8rem;
+    }
+
+    .titulo-blog .parte-dois {
+        font-size: 1.2rem;
+    }
+
+    .post-blog {
+        padding: 20px;
+    }
+
+    .topo-layout {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .menu-acessibilidade {
+        gap: 8px;
+    }
+
+    .menu-acessibilidade button {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+}
